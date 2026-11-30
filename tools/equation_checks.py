@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-equation_checks.py — automated sanity checks for every displayed equation in
-THEORY.md / index.html (Substratum Theory v3.0).
+Numerical and algebraic sanity checks for selected equations in Substratum Theory.
+The input expressions are written here explicitly. This script does not parse
+manuscripts, validate experiments or derive the hidden-dimension roles.
 
 Run:  python3 tools/equation_checks.py
 Deps: sympy, numpy  (pip install sympy numpy)
@@ -9,7 +10,7 @@ Deps: sympy, numpy  (pip install sympy numpy)
 Each check is one of:
   * INDEX   — free-index balance of a tensor equation (symbolic bookkeeping)
   * UNITS   — SI dimensional consistency via sympy.physics.units
-  * NUMERIC — a numerical value quoted in the text, recomputed from CODATA 2018
+  * NUMERIC — a numerical benchmark at specified inputs
   * LIMIT   — a proposed equation reduces to known physics in a stated limit
 
 It also records the v2.1 equations that were REMOVED and why, so the removal
@@ -19,12 +20,11 @@ from __future__ import annotations
 
 import math
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 import numpy as np
 import sympy as sp
 from sympy.physics import units as u
-from sympy.physics.units import Quantity
 from sympy.physics.units.systems.si import dimsys_SI, SI
 
 
@@ -120,9 +120,9 @@ lhs = [Tensor("R4", down=("mu", "nu"))]
 rhs = [[Tensor("Omega", up=("a", "b"), down=("c", "d")),
         Tensor("Psi", down=("a", "b")),
         Tensor("Psibar", up=("c", "d"))]]
-balanced = check_balance("v2.1 master equation: free-index balance", lhs, rhs)
-# Expect FAIL: LHS has free (mu,nu); RHS fully contracted → scalar.
-assert not balanced, "v2.1 equation unexpectedly balanced"
+expected_failure = "v2.1 master equation: free-index balance"
+check_balance(expected_failure, lhs, rhs)
+# The summary requires this historical defect to be detected.
 # Form-degree argument: Ψ_ab ∧ Ψ̄^cd (two 2-forms) is a 4-form; integrating a
 # 4-form over an 8-manifold is undefined, and the trailing 'dΣ' double-counts
 # the measure.
@@ -175,8 +175,10 @@ record("LIMIT", "KK: coefficient of ∫√-g4 R4 identifies G_4 = G_D/Vol(Σ)",
        sp.simplify(G_4_eff - G_D / Vol) == 0, f"G_4 = {G_4_eff}")
 # Illustrative numeric: if Σ_8 were a flat torus of side L, Vol = L^8.
 L = 1.616255e-35  # one Planck length per side (illustration only; NOT a prediction)
-record("NUMERIC", "Illustration: Vol(T^8) with Planck-length sides",
-       True, f"Vol = L^8 = {L**8:.3e} m^8  → G_12 = G_4·Vol = {G*L**8:.3e} m^11 kg^-1 s^-2")
+torus_volume = L**n
+record("NUMERIC", "Illustration: Vol(T^8) with Planck-length circumferences",
+       math.isclose(torus_volume, 4.657e-279, rel_tol=1e-3),
+       f"Vol = L^8 = {torus_volume:.3e} m^8  → G_12 = G_4·Vol = {G*torus_volume:.3e} m^11 kg^-1 s^-2")
 
 # ==========================================================================
 # 4. OUR HYPOTHESIS (well-formed): 4D effective equations with internal-space source
@@ -184,7 +186,7 @@ record("NUMERIC", "Illustration: Vol(T^8) with Planck-length sides",
 #    T^(Σ)_{mu nu}(x) = ∫_Σ d^n y sqrt(g_Σ) τ_{mu nu}(x,y)
 #    Reduces to GR when T^(Σ) → 0 and Λ_eff → Λ.
 # ==========================================================================
-print("\n=== 4. Proposed 4D effective equation (OUR HYPOTHESIS) ===")
+print("\n=== 4. Effective 4D equation: source and limit bookkeeping ===")
 check_balance("Effective 4D equation: free-index balance",
               [Tensor("G4", down=("mu", "nu"))],
               [[Tensor("Lambda_eff"), Tensor("g", down=("mu", "nu"))],
@@ -210,6 +212,10 @@ reduced = proposed.subs({T_sig: 0, Lam_eff: Lam})
 record("LIMIT", "Effective equation → Einstein equations when T^(Σ)=0, Λ_eff=Λ",
        sp.simplify(reduced.lhs - gr.lhs) == 0 and sp.simplify(reduced.rhs - gr.rhs) == 0,
        f"{reduced}")
+# This check detects sign and normalization changes that vanish in the zero-source limit.
+record("LIMIT", "Effective equation: coefficient of a nonzero hidden source",
+       sp.simplify(sp.diff(proposed.rhs, T_sig) - kappa) == 0,
+       "Coefficient equals the specified 8πG_4/c^4. Bulk dynamics require a separate test.")
 
 # ==========================================================================
 # 5. ESTABLISHED: Robertson uncertainty relation
@@ -230,7 +236,7 @@ dpsi = np.gradient(psi, dx)
 # <p^2> = ħ^2 ∫ |ψ'|^2 dx for real ψ
 mean_p2 = HBAR**2 * np.sum(dpsi**2) * dx
 prod = math.sqrt(mean_x2 * mean_p2)
-record("NUMERIC", "Gaussian packet saturates σ_x σ_p = ħ/2",
+record("NUMERIC", "Unchirped Gaussian packet saturates σ_x σ_p = ħ/2",
        abs(prod / (HBAR / 2) - 1) < 1e-3, f"σ_xσ_p/(ħ/2) = {prod/(HBAR/2):.6f}")
 
 # ==========================================================================
@@ -267,10 +273,16 @@ record("UNITS", "κ = sqrt(2m(V0−E))/ħ has units 1/m",
 # Numeric: electron, V0 = 1 eV, E = 0.5 eV, a = 1 nm
 V0, E_, a = 1 * EV, 0.5 * EV, 1e-9
 kap = math.sqrt(2 * M_E * (V0 - E_)) / HBAR
-T_exact = 1 / (1 + V0**2 * math.sinh(kap * a)**2 / (4 * E_ * (V0 - E_)))
+def barrier_transmission(width: float) -> float:
+    return 1 / (1 + V0**2 * math.sinh(kap * width)**2 / (4 * E_ * (V0 - E_)))
+
+
+T_exact = barrier_transmission(a)
 T_wkb = math.exp(-2 * kap * a)
-record("NUMERIC", "Electron, 1 eV barrier, 1 nm, E=0.5 eV: exact vs WKB agree in order of magnitude",
-       0.1 < T_exact / T_wkb < 10, f"κ={kap:.3e} m^-1, T_exact={T_exact:.3e}, T_WKB={T_wkb:.3e}")
+record("NUMERIC", "Electron, 1 eV barrier, 1 nm, E=0.5 eV: exact transmission",
+       math.isclose(T_exact, 0.0028501467, rel_tol=1e-6),
+       f"κ={kap:.3e} m^-1, T_exact={T_exact:.6g}, bare WKB exponential={T_wkb:.6g}")
+record("LIMIT", "Rectangular barrier vanishes at zero width", barrier_transmission(0.0) == 1.0)
 
 # ==========================================================================
 # 8. ESTABLISHED: Bekenstein–Hawking entropy and Hawking temperature
@@ -284,7 +296,7 @@ T_units = u.hbar * u.speed_of_light**3 / (u.gravitational_constant * u.kilogram 
 record("UNITS", "T_H = ħc^3/(8πGMk_B) has units K", same_dim(T_units, u.kelvin),
        f"dim = {dim_of(T_units)}")
 T_H_sun = HBAR * C**3 / (8 * math.pi * G * M_SUN * KB)
-record("NUMERIC", "T_H for one solar mass ≈ 6.2×10^-8 K", abs(T_H_sun / 6.17e-8 - 1) < 0.02,
+record("NUMERIC", "Schwarzschild T_H for one solar mass ≈ 6.2×10^-8 K", abs(T_H_sun / 6.17e-8 - 1) < 0.02,
        f"T_H = {T_H_sun:.3e} K")
 r_s = 2 * G * M_SUN / C**2
 A = 4 * math.pi * r_s**2
@@ -299,8 +311,9 @@ record("NUMERIC", "S_BH for one solar mass ≈ 1.4×10^54 J/K (≈1.0×10^77 k_B
 print("\n=== 9. Casimir ===")
 P_units = u.hbar * u.speed_of_light / u.meter**4
 record("UNITS", "π²ħc/(240a⁴) has units Pa", same_dim(P_units, u.pascal), f"dim = {dim_of(P_units)}")
-P_1um = math.pi**2 * HBAR * C / (240 * (1e-6)**4)
-record("NUMERIC", "Casimir pressure at a = 1 µm ≈ 1.3 mPa", abs(P_1um / 1.3e-3 - 1) < 0.02,
+P_1um = -math.pi**2 * HBAR * C / (240 * (1e-6)**4)
+record("NUMERIC", "Ideal parallel-plate Casimir pressure at a = 1 µm ≈ −1.3 mPa",
+       math.isclose(P_1um, -1.3e-3, rel_tol=0.02),
        f"P = {P_1um:.3e} Pa")
 
 # ==========================================================================
@@ -325,41 +338,42 @@ record("NUMERIC", "E_Planck ≈ 1.22×10^19 GeV", abs(E_Pl_GeV / 1.2209e19 - 1) 
 #     v(E) ≈ c [1 − ξ_n (n+1)/2 (E/E_QG,n)^n]   (subluminal, ξ=+1)
 #     GRB 090510: E_QG,1 > 7.6 E_Pl  (Vasileiou et al. 2013)
 # ==========================================================================
-print("\n=== 11. Lorentz invariance / lattice spacetime ===")
-E_QG1_GeV = 7.6 * E_Pl_GeV   # Vasileiou et al. 2013, 95% CL, subluminal (xi_1=+1); Abdo et al. 2009 gave 1.2 E_Pl
-E_QG2_GeV = 1.3e11           # Vasileiou et al. 2013, quadratic case
-# Fractional velocity shift for a 10^20 eV = 10^11 GeV cosmic ray, linear order:
-E_cr_GeV = 1e11
-dv_over_c = 1.0 * (E_cr_GeV / E_QG1_GeV)
-record("NUMERIC", "Linear-order (n=1) LIV at 10^20 eV is bounded to |δv/c| < ~10^-9 (E_QG,1 > 7.6 E_Pl)",
-       dv_over_c < 2e-8, f"(E/E_QG,1) = {dv_over_c:.2e}")
-record("NUMERIC", "Quadratic-order (n=2) LIV at 10^20 eV: (E/E_QG,2)^2 with E_QG,2 = 1.3e11 GeV",
-       (E_cr_GeV / E_QG2_GeV) ** 2 < 1.0, f"(E/E_QG,2)^2 = {(E_cr_GeV/E_QG2_GeV)**2:.2e}  (E_QG,2/E_Pl = {E_QG2_GeV/E_Pl_GeV:.1e})")
-# Naive Planck-lattice expectation (E_QG ~ E_Pl, n=1) would give (E/E_Pl):
-record("NUMERIC", "A naive Planck-scale lattice (E_QG,1 = E_Pl) is EXCLUDED by GRB 090510 (7.6 E_Pl > E_Pl)",
-       7.6 > 1.0, "any Substratum 'sampling' model must suppress linear-order dispersion")
+print("\n=== 11. Photon dispersion: historical Fermi limits ===")
+# Vasileiou et al. (2013), subluminal convention, 95% CL, neglecting
+# source-intrinsic dispersion. These are published inputs, not new fits.
+E_QG1_GeV = 7.6 * E_Pl_GeV
+E_QG2_GeV = 1.3e11
+record("NUMERIC", "Convert historical GRB 090510 photon limits to common units",
+       math.isclose(E_QG1_GeV, 9.28e19, rel_tol=0.002)
+       and math.isclose(E_QG2_GeV / E_Pl_GeV, 1.065e-8, rel_tol=0.002),
+       f"Linear scale > {E_QG1_GeV:.3e} GeV; quadratic scale > {E_QG2_GeV/E_Pl_GeV:.3e} E_Pl.")
+print("         A finite lower limit permits smaller linear coefficients. "
+      "Applying photon limits to charged cosmic rays requires a separate model.")
 
 # ==========================================================================
-# 12. ESTABLISHED: Entanglement scale already demonstrated (Prediction 2 threshold)
+# 12. Collective-mode entanglement and atom counts
 # ==========================================================================
-print("\n=== 12. Entanglement scale ===")
-N_drum = 70e-15 / M_AL      # 70 pg aluminium drumhead (Kotler et al. 2021)
-record("NUMERIC", "70 pg Al drumhead ≈ 1.6×10^12 atoms  (> v2.1 threshold 10^6 by 10^6×)",
-       N_drum > 1e12, f"N ≈ {N_drum:.2e} atoms")
-record("NUMERIC", "Julsgaard et al. 2001: two 10^12-atom Cs ensembles entangled (> 10^6)",
-       1e12 > 1e6, "v2.1 Prediction 2 threshold (>10^6 particles) is already exceeded → rewritten")
+print("\n=== 12. Collective modes and entanglement depth ===")
+N_drum = 70e-15 / M_AL  # 70 pg, idealized as pure aluminium
+record("NUMERIC", "Atom count of a 70 pg aluminium drumhead",
+       math.isclose(N_drum, 1.56e12, rel_tol=0.01),
+       f"N ≈ {N_drum:.2e}. Kotler et al. measured quadratures of two mechanical modes.")
+print("         Julsgaard et al. (2001) entangled two collective spins of large atomic ensembles. "
+      "A separate depth witness in a heralded solid-state memory supported about "
+      "16 million genuinely entangled atoms (Fröwis et al., 2017, with loss-model assumptions).")
 
 # ==========================================================================
-# 13. Tunnelling-time experiment sanity (Ramos et al. 2020): Rb-87, barrier ~1.3 µm
+# 13. Tunnelling-time illustration and the reported Larmor-clock observable
 # ==========================================================================
-print("\n=== 13. Tunnelling time (Ramos et al. 2020) scale ===")
-# Order-of-magnitude: Larmor-clock dwell time ~ m / (ħ κ^2) for a thick barrier.
-# With V0−E ~ h·(few hundred Hz) for ultracold Rb, κ ~ 10^6 m^-1 → τ ~ ms. Reported ~0.6 ms.
-dE = H * 300.0  # ~300 Hz × h
+print("\n=== 13. Ultracold Rb scale illustration ===")
+dE = H * 300.0  # chosen gap; independent of the apparatus fit
 kap_rb = math.sqrt(2 * M_RB87 * dE) / HBAR
 tau_est = M_RB87 / (HBAR * kap_rb**2)
-record("NUMERIC", "Dwell-time scale for ultracold Rb-87 under ~h·300 Hz barrier is ~ms (reported ≈0.6 ms)",
-       1e-4 < tau_est < 1e-2, f"κ ≈ {kap_rb:.2e} m^-1, τ ≈ {tau_est*1e3:.2f} ms (order-of-magnitude only)")
+record("NUMERIC", "Chosen gap h × 300 Hz gives the dimensional scale ħ/(2ΔE)",
+       math.isclose(tau_est, HBAR / (2 * dE), rel_tol=1e-12)
+       and math.isclose(tau_est, 0.26526e-3, rel_tol=1e-4),
+       f"Mass cancels: m/(ħκ²) = ħ/(2ΔE) = {tau_est*1e3:.3f} ms. "
+       "Ramos et al. measured a clock-dependent 0.62(7) ms in a 1.3 µm optical barrier.")
 
 # --------------------------------------------------------------------------
 # Summary
@@ -367,7 +381,9 @@ record("NUMERIC", "Dwell-time scale for ultracold Rb-87 under ~h·300 Hz barrier
 print("\n=== SUMMARY ===")
 n_pass = sum(1 for r in results if r[2])
 n_fail = sum(1 for r in results if not r[2])
-print(f"{n_pass} checks passed, {n_fail} failed (the single expected FAIL is the removed v2.1 equation)")
-# Exit non-zero only if an unexpected failure occurs
-unexpected = [r for r in results if not r[2] and not r[1].startswith("v2.1 master equation")]
-sys.exit(1 if unexpected else 0)
+failed_names = [name for _, name, ok, _ in results if not ok]
+expected_detected = expected_failure in failed_names
+unexpected = [name for name in failed_names if name != expected_failure]
+print(f"{n_pass} checks passed, {n_fail} failed. "
+      f"Historical index mismatch detected: {expected_detected}. Unexpected failures: {len(unexpected)}.")
+sys.exit(0 if expected_detected and not unexpected else 1)

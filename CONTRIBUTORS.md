@@ -6,6 +6,8 @@
 
 Developed with assistance from Claude, an AI model by Anthropic (drafting, literature checks, equation verification). AI assistance does not imply endorsement by Anthropic.
 
+The v3.1 torus calculation, executable checks and evidence revisions were developed with assistance from OpenAI’s Codex.
+
 ## Contributors
 
 *Your name could be here. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.*

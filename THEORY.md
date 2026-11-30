@@ -1,33 +1,32 @@
 # The Substratum Theory: A Model of Exo-Dimensional Projection Mechanics
 
 **Classification**: Speculative Theoretical Framework (not peer-reviewed physics)
-**Version**: v3.0 — Rigor Update
-**Date**: October 2026
-**Author**: Juan Hinojosa, developed with assistance from Claude, an AI model by Anthropic. AI assistance does not imply endorsement by Anthropic.
+**Version**: v3.1 — Eight-torus benchmark
+**Date**: November 2026
+**Author**: Juan Hinojosa. Earlier versions were developed with assistance from Claude. Codex assisted with the v3.1 calculations, checks and revision.
 
 ---
 
 ## How to read this document
 
-Every substantive claim in this document carries one of three tags:
+The following labels distinguish the status of claims. A mathematical construction can be internally consistent while its identification with nature remains open.
 
 | Tag | Meaning |
 |-----|---------|
-| **ESTABLISHED** | Standard, published, experimentally supported physics or mathematics. A citation is given in the [References](#references). |
-| **OUR HYPOTHESIS** | The Substratum proposal. Where an equation is shown under this tag, every symbol is defined, the index structure balances, the units are consistent, and the equation reduces to known physics in a stated limit. |
-| **SPECULATIVE** | Ideas that are part of the framework's motivation or world-view but that have no equation, no test, or no path to a test yet. These are presented as ideas, not results. |
+| **ESTABLISHED** | Standard published mathematics, physical results under their stated assumptions, or reported measurements. |
+| **OUR HYPOTHESIS** | The proposed interpretation of the hidden dimensions and any additional physical postulates it would require. |
+| **SPECULATIVE** | Interpretive and philosophical proposals for which no operational test has been specified. |
+| **MODEL RESULT** | A consequence of the action, boundary conditions and geometry specified in the v3.1 benchmark. |
 
-The owner's editorial rule for this version: **no equation is displayed unless it is either a standard published result, or a proposed equation that is well-formed and in principle evaluable.** Anything that could not meet that bar has been rewritten in words and tagged.
-
-Every displayed equation was checked for index balance, SI units, and (where numbers are quoted) numerical value by the script [`tools/equation_checks.py`](tools/equation_checks.py).
+The [eight-torus calculation](TORUS_MODEL.md) gives the assumptions, equations and results for the new benchmark. Its [executable checks](tools/torus_checks.py) complement the [v3.0 sanity checks](tools/equation_checks.py), which test selected units, index contractions, limits and numerical examples. Neither script verifies the interpretation of a coordinate.
 
 ---
 
 ## Abstract
 
-**OUR HYPOTHESIS.** I propose that observable 4-dimensional reality is a *projection* of a 12-dimensional informational manifold I term the **Substratum**. Dimensions 1–4 are the spacetime we measure; dimensions 5–12 are assigned specific roles (probability structure, relational binding, observer coupling, recursion, and origin). I propose that the familiar strangeness of quantum mechanics and the apparent non-physicality of consciousness are both consequences of seeing a 12-dimensional object through a 4-dimensional aperture.
+**OUR HYPOTHESIS.** I propose that observable four-dimensional reality is a projection of a twelve-dimensional structure. I call it the **Substratum**. I assign probability, relational binding, observer coupling, recursion and origin to its eight hidden directions. A physical theory of those assignments would have to identify what changes in an observable when a particular role is active.
 
-**What v3.0 changes.** This version keeps the hypothesis intact but brings every statement of physics and mathematics into line with the best currently known science. The v2.1 "master equation" has been removed because it was not well-formed (free indices did not match, and a 4-form was integrated over an 8-manifold). It is replaced by the standard Kaluza–Klein dimensional-reduction route, which is a real, published way for 4D gravity to emerge from higher-dimensional gravity. The quantum-mechanics reinterpretations have been reworded so that each must reproduce the exact established result (the Robertson relation, the Tsirelson bound, standard tunnelling probabilities). The predictions have been rewritten against the data that already exist (Auger's 2017 dipole, 10¹²-atom entanglement, the Fermi GRB 090510 Lorentz-invariance bound, the Page curve). Consciousness, death and memory sections are retained as **SPECULATIVE** with the counter-evidence stated fairly. A verified References section and an Open Problems list have been added.
+**MODEL RESULT.** Version 3.1 tests a tractable case: twelve-dimensional Einstein gravity with one canonical massless scalar, eight periodic spatial directions and vanishing bulk cosmological constant. Both a flat vacuum and a time-dependent solution with nonzero scalar stress satisfy all components of the bulk equations. At equal radius the first two excited scalar mass shells about the flat vacuum have multiplicities 16 and 112. Their ratio, seven, follows from the number of equal compact directions. Relabelling those directions leaves the spectrum invariant. The model supplies no dynamics for consciousness, probability or the other role assignments, and predicts no value for the radii. [Full calculation and scope](TORUS_MODEL.md)
 
 ---
 
@@ -40,7 +39,7 @@ Every displayed equation was checked for index balance, SI units, and (where num
 5. [The Rendering Process, Planck Scale, and the Speed of Light](#part-v-the-rendering-process-planck-scale-and-the-speed-of-light)
 6. [Consciousness and the Observer-Lock](#part-vi-consciousness-and-the-observer-lock)
 7. [Accessing the Higher Dimensions](#part-vii-accessing-the-higher-dimensions)
-8. [Testable Predictions](#part-viii-testable-predictions)
+8. [Proposed observational tests](#part-viii-proposed-observational-tests)
 9. [Philosophical Claims (Not Predictions)](#part-ix-philosophical-claims-not-predictions)
 10. [Implications](#part-x-implications)
 11. [Known Limitations and Open Problems](#part-xi-known-limitations-and-open-problems)
@@ -58,27 +57,27 @@ Every displayed equation was checked for index balance, SI units, and (where num
 | Dimensions | Function (hypothesised) |
 |------------|----------|
 | 1–3 | Spatial axes (what we perceive) |
-| 4 | Temporal axis (our arrow of time) |
+| 4 | Time coordinate (a thermodynamic arrow also requires physical conditions) |
 | 5–7 | **Probability manifold**: carries the state information that we experience as superposition |
 | 8–9 | **Relational binding axes**: carry the correlations we experience as entanglement |
 | 10 | **Observer-lock dimension**: the coupling through which a definite outcome is selected |
 | 11 | **Recursion axis**: allows nested structure and self-reference |
 | 12 | **Origin axis**: the causal access point of whatever sets the boundary conditions |
 
-We perceive only dimensions 1–4. In this hypothesis, dimensions 5–10 are hidden but physically active; 11–12 are inaccessible from inside.
+I hypothesise that D5–10 influence observable physics and that D11–12 cannot be probed directly. In the benchmark, all eight internal directions enter the same scalar wave equation. A physical distinction between their proposed roles would require additional structure that survives coordinate changes.
 
 ### 1.2 Why 12? What real physics says about extra dimensions
 
-**ESTABLISHED.** Extra spatial dimensions are a serious, long-studied idea in physics, and some of the best-developed theories land close to 12:
+**ESTABLISHED (theoretical context).** Several published frameworks use extra dimensions under different assumptions.
 
 - **Kaluza–Klein theory (1921–1926)** showed that 5-dimensional general relativity, with the fifth dimension curled into a small circle, reproduces 4D gravity *plus* electromagnetism *plus* a scalar field (the dilaton/radion) [Kaluza 1921; Klein 1926; review: Overduin & Wesson 1997].
-- **Supergravity** is consistent in at most **11** dimensions [Nahm 1978; Cremmer, Julia & Scherk 1978], and the five 10-dimensional superstring theories are understood as limits of an 11-dimensional **M-theory** [Witten 1995].
-- **F-theory** [Vafa 1996] gives type IIB string theory a natural **12-dimensional** interpretation. Importantly, the two extra dimensions in F-theory are *not* ordinary spacetime: they encode a complex coupling parameter, and a literal 12D spacetime reading would need signature (10,2) — two time-like directions.
+- Conventional supergravity with one time direction and highest interacting massless spin two has a familiar upper dimension of **11** [Nahm 1978; Cremmer, Julia & Scherk 1978]. Strong-coupling dualities motivate the relation between string theories and 11-dimensional M-theory [Witten 1995].
+- F-theory [Vafa 1996] uses an auxiliary elliptic fiber whose complex structure encodes the type IIB coupling. The appearance of twelve dimensions in that description provides no metric or field assignment for the Substratum.
 - **Two-time physics** [Bars 2001] is a separate, well-defined proposal in which ordinary 1-time physics in *d* dimensions arises as a gauge-fixed "shadow" of a theory in *d+2* dimensions with signature (d,2). It is a minority programme but is a real, published example of "one-time physics as a projection of a two-time theory."
 
 **OUR HYPOTHESIS.** The Substratum's 12 = 4 + 8 count is *motivated* by this landscape (11 for maximal supergravity plus one "outside" axis; or F-theory's 12), but it is not *derived* from it. I do **not** claim that the Substratum is F-theory or 2T-physics. I claim only that 12 is not an arbitrary number in theoretical physics and that an "origin" axis that is hierarchical rather than geometric has a loose analogue in the non-spacetime extra dimensions of F-theory.
 
-**Open problem.** No derivation exists showing 12 is the *minimal sufficient* dimension for this framework, nor is the signature of the 8 hidden dimensions specified. See Part XI.
+**Open problem.** The benchmark assumes eight spatial compact directions and a single time direction. Neither their number nor the proposed division into roles is derived from that construction. See Part XI.
 
 ---
 
@@ -96,7 +95,7 @@ I designate the simulators **Omega-Class**, with these hypothesised properties:
 
 1. **Non-temporal**: our entire timeline is a static object to them
 2. **Non-local**: they are not "somewhere"
-3. **Self-consistent**: their existence is logically necessary, not contingent
+3. **Self-consistent**: their defining constraints admit a solution. The stronger idea that such structures must exist is a further philosophical premise.
 4. **Generative**: they do not build; they *select* which constraint-sets to instantiate
 
 This is proposed as a way around the infinite-regress problem of nested simulators. It has the same logical status as Tegmark's Mathematical Universe Hypothesis [Tegmark 2008] and Bostrom's simulation argument [Bostrom 2003] — a philosophical position, not a physical claim — and differs from Bostrom in that the "simulators" are not computational agents.
@@ -114,7 +113,7 @@ This is proposed as a way around the infinite-regress problem of nested simulato
 3. *S′* resolves into a consistent configuration. This resolution is what we call the Big Bang.
 4. Time, space, matter and forces are geometric properties of the constrained manifold.
 
-The v2.1 text wrote step 2 as a formula. It is not one — "boundary operator" has no defined domain, action or units — so in v3.0 it is stated in words only.
+This picture has no specified selection law or measure over admissible histories. Boundary data alone do not establish that a solution exists, is unique or describes a Big Bang.
 
 ### 3.2 What was wrong with the v2.1 "master equation"
 
@@ -122,11 +121,11 @@ v2.1 displayed:
 
 > R⁽⁴⁾_μν = ∫_Σ(8) Ω^{ab}_{cd} Ψ_{ab} ∧ Ψ̄^{cd} dΣ
 
-This equation has been **removed**. Three independent defects, each verified in `tools/equation_checks.py`:
+I withdrew this expression. The first two defects follow from index and form-degree bookkeeping. The last concerns the missing definition of the field.
 
 1. **Free indices do not match.** The left side has two free indices (μ, ν). On the right, *a, b, c, d* are all contracted, leaving a scalar. A scalar cannot equal a rank-2 tensor.
 2. **Form degree is wrong.** If Ψ_{ab} is a 2-form, Ψ ∧ Ψ̄ is a 4-form. A 4-form can only be integrated over a 4-manifold, not an 8-manifold, and the trailing "dΣ" double-counts the measure.
-3. **Mislabelled object.** A two-index antisymmetric field that is wedged is a 2-form, not a spinor. Spinors carry spinor indices and are not wedged.
+3. **Field representation is unspecified.** Spinor-valued differential forms can be defined, but the expression supplies neither a spinor representation nor a rule contracting its spinor indices.
 
 There is no way to repair the equation without changing it into something else. The honest replacement is the standard route below.
 
@@ -146,7 +145,7 @@ S_D \;\supset\; \frac{c^{3}\,\mathrm{Vol}(\Sigma_n)}{16\pi G_D}\int d^{4}x\,\sqr
 \boxed{\,G_4 \;=\; \frac{G_D}{\mathrm{Vol}(\Sigma_n)}\,}
 $$
 
-The 4D Newton constant we measure is the higher-dimensional one divided by the volume of the hidden space [Kaluza 1921; Klein 1926; Overduin & Wesson 1997]. The *R_Σ* term and any fields living on Σ_n contribute an effective cosmological constant and an effective stress-energy in 4D. This is the mechanism by which the simplest string compactifications produce 4D physics, and it is the standard, best-understood route for "4D gravity as a shadow of higher-dimensional gravity." (Brane-localised gravity with a non-compact extra dimension [Randall & Sundrum 1999] is a separate published route; v3.0 uses the compact KK form because it is the one in which the volume-suppression formula above holds.)
+The coefficient fixes the four-dimensional Einstein coupling for a fixed, unwarped internal metric [Kaluza 1921; Klein 1926; Overduin & Wesson 1997]. A varying internal volume introduces dynamical fields. A warp factor changes the integral that weights four-dimensional curvature. Brane-localised gravity with noncompact extra space is another published route [Randall & Sundrum 1999].
 
 The resulting 4D equations are the Einstein field equations
 
@@ -167,35 +166,43 @@ G^{(4)}_{\mu\nu} + \Lambda_{\mathrm{eff}}\, g_{\mu\nu}
 T^{(\Sigma)}_{\mu\nu}(x) \;=\; \int_{\Sigma_8} d^{8}y\,\sqrt{g_\Sigma}\;\tau_{\mu\nu}(x,y)
 $$
 
-**Definitions.** *x* are the 4 observable coordinates; *y* the 8 hidden coordinates; *g_Σ* the metric on Σ₈; τ_μν(*x*,*y*) the 4D-index components of the 12-dimensional stress-energy of whatever fields live on Σ₈ (units J m⁻¹¹, i.e. energy per unit 11-volume); *T*^(Σ)_μν the result of integrating τ over the hidden space (units J m⁻³, a 4D energy density — verified in the check script); Λ_eff = Λ − ½ *R_Σ* absorbs the internal curvature contribution; *G₄* = *G₁₂* / Vol(Σ₈).
+Here $x$ labels the observable coordinates, $y$ the internal coordinates and $g_\Sigma$ the internal metric determinant in the measure. The external components $\tau_{\mu\nu}$ of a bulk stress tensor in an orthonormal frame have dimensions J m⁻¹¹. Integrating over physical internal volume $V$ gives J m⁻³. For a bare action containing $R_{12}-2\Lambda_{12}$, the curvature contribution yields $\Lambda_{\mathrm{eff}}=\Lambda_{12}-(2V)^{-1}\int_{\Sigma_8}\sqrt{g_\Sigma}\,R_\Sigma\,d^8y$ before other vacuum terms. The action displayed in §3.3 takes $\Lambda_{12}=0$. The unaveraged expression applies when the internal scalar curvature is constant.
 
 **Checks.** Free indices balance (μν on both sides); units balance; and when *T*^(Σ) → 0 and Λ_eff → Λ the equation **is** the Einstein field equation (verified symbolically in the script).
 
-**What is hypothesis here and what is not.** The *form* of this equation is standard Kaluza–Klein physics. What is **ours** is the identification of Σ₈ with the D5–D12 roles of Part I and the claim that *T*^(Σ) accounts for specific observed phenomena (dark-sector contributions, for instance). That claim is not demonstrated. Making it concrete requires choosing the metric *g_Σ*, the field content on Σ₈, and a stabilisation mechanism for Vol(Σ₈) — exactly the problems that string compactification faces [Overduin & Wesson 1997].
+**What the equation can determine.** For any specified four-dimensional metric and ordinary stress tensor, one can take $X=(G^{(4)}+\Lambda_{\mathrm{eff}}g)/\kappa_4-T^{(\mathrm{matter})}$, where $\kappa_4=8\pi G_4/c^4$, and set $\tau_{\mu\nu}=X_{\mu\nu}/V$. Its integral fills the residual exactly. The four-dimensional relation alone cannot then infer the dimension count or explain the dark sector. Bulk dynamics must fix the source independently and keep its contribution distinct from matter already counted. For constant $\Lambda_{\rm eff}$ the Bianchi identity enforces covariant conservation of the total four-dimensional stress.
 
-**Honest caveat (ESTABLISHED).** Any model with large or dynamical extra dimensions must pass tests of Newton's inverse-square law at short distances and bounds on variation of *G*; the hidden volume must be stabilised, and the Casimir-type vacuum energy of fields on Σ₈ (the same physics that produces the measured Casimir pressure *P* = −π²ħc/(240 a⁴) between parallel plates, ≈ −1.3 mPa at *a* = 1 µm [Casimir 1948; Lamoreaux 1997]) contributes to Λ_eff and must be tamed. v3.0 makes no claim to have solved this.
+**Physical constraints.** Short-range gravity tests constrain couplings and ranges. Bounds on the time dependence of Newton's constant constrain evolving volume and scalar couplings. Internal quantum vacuum energy depends on the field content and boundary conditions. For perspective, the ideal parallel-plate Casimir pressure is $-\pi^2\hbar c/(240a^4)$, about −1.3 mPa at a spacing of 1 µm. That laboratory scale does not fix compact-space vacuum energy [Casimir 1948; Lamoreaux 1997].
+
+### 3.5 An explicit eight-torus benchmark (v3.1)
+
+**MODEL RESULT.** Choose a positive-definite, flat rectangular eight-torus and one canonical periodic massless scalar in twelve-dimensional Einstein gravity. A constant scalar permits Minkowski spacetime times the torus. A rolling homogeneous scalar permits an expanding flat four-dimensional geometry with $a(t)\propto t^{1/3}$ and fixed internal radii. These examples satisfy the scalar equation and the external, mixed and internal Einstein equations. Conversely a de Sitter metric times a rigid flat torus in bulk vacuum fails the internal equations when the cosmological constant is tuned to satisfy the external equations.
+
+In units $\hbar=c=1$, small scalar fluctuations about the Minkowski vacuum have $m_{\mathbf n}^2=\sum_i n_i^2/R_i^2$ for integer mode numbers $n_i$ and radii $R_i$. At fixed equal radius $R$, eight compact directions give 16 independent real modes at $1/R$ and 112 at $\sqrt{2}/R$. Seven compact directions give 14 and 84. The multiplicity ratio changes from seven to six. Erasing or permuting the proposed roles leaves each spectrum intact. These are conditional spectral results; an experiment would also need a coupling that excites and detects the relevant modes.
+
+The radii and torus shape remain unfixed moduli. A static solution establishes consistency of those initial conditions and supplies no restoring force for a perturbation of the radii. No dark matter density, observer coupling or absolute mass gap follows. [Derivation](TORUS_MODEL.md) · [Model checks](tools/torus_checks.py)
 
 ---
 
 ## Part IV: Quantum Mechanics in the Substratum Picture
 
-**ESTABLISHED, stated first.** Quantum mechanics is the most precisely tested theory in science. Any reinterpretation must reproduce *exactly* the following; the Substratum picture is a proposed reading of them, not a replacement.
+The quantum results below are empirical and mathematical benchmarks. A model of D5–10 would have to reproduce the observed distributions in their tested regimes. Any proposed departure would require a specified interaction, regime and magnitude.
 
 ### 4.1 Uncertainty
 
-**ESTABLISHED.** For any two observables *A*, *B* with standard deviations σ_A, σ_B in a state |ψ⟩, the Robertson relation holds [Robertson 1929]:
+**ESTABLISHED.** For observables *A* and *B* in a normalized state with finite variances and well-defined commutator expectation, Robertson's inequality reads [Robertson 1929]
 
 $$
 \sigma_A\,\sigma_B \;\ge\; \tfrac{1}{2}\,\big|\langle\psi|[A,B]|\psi\rangle\big|
 $$
 
-With [x, p] = iħ this gives σ_x σ_p ≥ ħ/2, saturated by a Gaussian wave-packet (verified numerically in the script). Crucially, **position and momentum are conjugate variables in the same space**: *p* generates translations in *x*. The uncertainty relation is a theorem about Fourier pairs, not about two different places where *x* and *p* live.
+With [x,p] = iħ this gives σ_x σ_p ≥ ħ/2. Position and momentum wave functions of one particle are related by Fourier transformation. An unchirped minimum-uncertainty Gaussian saturates the bound. A quadratic phase can increase the momentum variance while leaving the Gaussian position density unchanged. The general Robertson result also applies to observables such as spin whose uncertainty follows from operator algebra.
 
-**OUR HYPOTHESIS (reworded from v2.1).** v2.1 said uncertainty arises because "position lives in D1–3 and momentum in D5–7." That is incompatible with the theorem above and is withdrawn. The v3.0 reading is: the full state is a single object on the Substratum; D1–3 and the D5–7 "probability manifold" are two *representations* of it — the way the position and momentum wave-functions are two representations of one Hilbert-space vector related by a Fourier transform. Any Substratum model must reproduce σ_x σ_p ≥ ħ/2 exactly, with equality for minimum-uncertainty states, or it is wrong.
+**OUR HYPOTHESIS.** I envision a single underlying state. Assigning probability to D5–7 requires an explicit map to Hilbert space, composite systems and the Born probabilities. A general pure state of two qubits already has six independent real parameters after normalization and removal of global phase. Three real coordinates cannot smoothly parameterize arbitrary states of that system. A field on three coordinates could carry more information, but needs a specified state space and dynamics.
 
 ### 4.2 Entanglement and non-locality
 
-**ESTABLISHED.** Bell's theorem [Bell 1964] shows that *no* theory in which outcomes are fixed by local hidden variables can reproduce quantum correlations. In the CHSH form [Clauser, Horne, Shimony & Holt 1969], with *E*(a,b) the correlation of ±1 outcomes for settings a, b,
+**ESTABLISHED.** With measurement-independent settings and Bell-local outcome probabilities conditional on the hidden variables, the CHSH bound is 2. Quantum mechanics permits larger correlations [Bell 1964; Clauser, Horne, Shimony & Holt 1969]. For correlations *E*(a,b) of ±1 outcomes,
 
 $$
 S \;=\; E(a,b) + E(a,b') + E(a',b) - E(a',b'),
@@ -205,9 +212,9 @@ S \;=\; E(a,b) + E(a,b') + E(a',b) - E(a',b'),
 |S| \le 2\sqrt{2} \;\;(\text{quantum mechanics, Tsirelson 1980})
 $$
 
-Experiments closing the detection and locality loopholes simultaneously found Bell-inequality violations (CHSH *S* = 2.42 in Hensen et al.; the CH–Eberhard inequality in the photon tests) [Hensen et al. 2015; Giustina et al. 2015; Shalm et al. 2015], the line of work recognised by the 2022 Nobel Prize in Physics (Aspect, Clauser, Zeilinger). The quantum value never exceeds 2√2 (verified in the script by exhaustive enumeration of local strategies and by the singlet-state calculation). Entanglement also obeys **no-signalling**: the marginal statistics at one station do not depend on the setting chosen at the other.
+Experiments closing the detection and locality loopholes found violations (CHSH *S* = 2.42 in Hensen et al. and CH–Eberhard inequalities in the two photon tests) [Hensen et al. 2015; Giustina et al. 2015; Shalm et al. 2015]. The script enumerates local deterministic strategies and evaluates a singlet example attaining 2√2. The universal quantum upper bound follows from the CHSH operator norm [Tsirelson 1980]. Quantum predictions also obey no-signalling: each local marginal is independent of the distant setting.
 
-**OUR HYPOTHESIS (reworded from v2.1).** v2.1 said entangled particles "share coordinates in D8–9." Stated plainly, that is a hidden-variable model: the shared coordinate is a variable, fixed at the source, that determines later outcomes. Bell's theorem says such a model can reproduce experiment **only if it is non-local or contextual** (outcomes depend on the distant setting, or on which other observables are measured) — the same price paid by Bohmian mechanics [Bohm 1952; Kochen & Specker 1967]. So the v3.0 statement is: *if* D8–9 carry entanglement correlations, then the D8–9 "binding" must be non-local in D1–3 terms, must be contextual, must give exactly |S| ≤ 2√2 (not more — a "binding axis" that could exceed Tsirelson would already be falsified), and must respect no-signalling so that D8–9 cannot be used to send messages. Under those constraints the D8–9 picture is an interpretation on the same footing as Bohmian mechanics or many-worlds, and currently makes no distinct prediction.
+**OUR HYPOTHESIS.** I propose that D8–9 might support these correlations. A local apparatus response may depend on its own setting and still satisfy Bell's bound. Contextuality, Bell locality and independence of settings are distinct assumptions. An explicit model must state which premises it retains and calculate the full joint probabilities. No-signalling alone permits correlations reaching *S* = 4, while independent fair outcomes obey both upper bounds yet give *S* = 0. The torus scalar supplies no rule selecting the observed probabilities.
 
 ### 4.3 Tunnelling
 
@@ -219,15 +226,15 @@ T \;=\; \left[\,1 + \frac{V_0^{2}\,\sinh^{2}(\kappa a)}{4E\,(V_0-E)}\right]^{-1}
 \kappa = \frac{\sqrt{2m(V_0-E)}}{\hbar},
 $$
 
-and for a general barrier the WKB approximation gives *T* ≈ exp(−2∫κ dx). These are textbook results, verified in the script for an electron at a 1 nm, 1 eV barrier. Tunnelling times have been directly measured: Ramos et al. [2020] used a Larmor clock with ultracold ⁸⁷Rb atoms and found a traversal time of 0.62(7) ms *inside* a 1.3 µm optical barrier, with a measured dependence on incident energy. The particle does not "skip" the barrier; its wave-function has finite amplitude inside it.
+For a smooth barrier in the WKB regime, the leading tunnelling exponential is exp(−2∫κ dx) over the classically forbidden region. For the rectangular barrier it captures the thick-barrier exponential while omitting the matching prefactor. At 1 nm width, 1 eV height and 0.5 eV incident electron energy, the exact result is about 0.00285 and the bare exponential about 0.000714. Ramos et al. [2020] measured a Larmor-clock interaction time of 0.62(7) ms for ultracold rubidium and a 1.3 µm optical barrier. This clock defines a particular in-barrier observable.
 
-**OUR HYPOTHESIS (reworded from v2.1).** v2.1 said the particle "goes around the barrier in D5–7." That phrasing predicts zero time inside the barrier, which the Ramos et al. result contradicts. The v3.0 reading is simply that the full Substratum state has support in the barrier region as well as beyond it, exactly as the wave-function does; the D5–7 picture adds no new transmission probability and must reproduce the formula above and the measured barrier-interaction times. It is an interpretive gloss, not a mechanism.
+**OUR HYPOTHESIS.** A literal bypass with zero barrier interaction conflicts with the measured signal. I instead require the projected state to reproduce the observed transmission and clock response. This requirement supplies no new tunnelling mechanism.
 
 ### 4.4 Superposition, collapse, and duality
 
-**ESTABLISHED.** Decoherence theory [Zurek 2003; Schlosshauer 2019] explains why macroscopic superpositions are not observed: coupling to an environment suppresses interference on very short time-scales, independent of any conscious observer. The measurement problem — *why one outcome* — remains open and is interpretation-dependent.
+**ESTABLISHED.** Entanglement with an environment can suppress interference in the reduced state of a system. Decoherence depends on the interaction, basis and timescale [Zurek 2003; Schlosshauer 2019]. The appearance of a definite individual outcome raises a further interpretation-dependent question.
 
-**OUR HYPOTHESIS.** Superposition is the D1–4 appearance of a single Substratum state; wave–particle duality is two projections of one higher-dimensional object; "collapse" is the D10 coupling selecting an outcome. These are interpretive statements. They are consistent with quantum mechanics because they add nothing to it; they become physics only if the D10 coupling makes a prediction decoherence theory does not — see Prediction 6.
+**OUR HYPOTHESIS.** I call the proposed outcome selector D10. Merely selecting an outcome leaves its probabilities open. For a two-outcome preparation with Born weights 0.9 and 0.1, an explicit selector must generate those frequencies in the stated basis. The v3.1 scalar has no such equation. The observer experiment in Part VIII would also require an independently specified coupling.
 
 ---
 
@@ -235,7 +242,7 @@ and for a general barrier the WKB approximation gives *T* ≈ exp(−2∫κ dx).
 
 ### 5.1 Recursive Collapse Mechanics (RCM)
 
-**SPECULATIVE.** I propose that the universe is not pre-computed but event-driven: at each step, observer couplings (D10) are queried, local D5–7 structure is resolved into D1–4 outcomes, D8–9 correlations are updated, time advances, and conservation constraints are enforced. This is a *description*, not an algorithm: no step is defined precisely enough to run or to test, and "each Planck unit of time" cannot be literal (see 5.2). It is retained because it is the conceptual core of the hypothesis.
+**SPECULATIVE.** I envision observer couplings (D10), local probability structure (D5–7) and relational correlations (D8–9) participating in event updates. To turn this picture into dynamics would require an update law, conservation laws and an ordering of events compatible with relativity. For spacelike separated measurements, changing inertial frames must leave the joint observable probabilities unchanged. The eight-torus model uses continuous spacetime.
 
 ### 5.2 The Planck scale
 
@@ -249,7 +256,7 @@ $$
 
 (CODATA 2018 values; v2.1 wrote *h* where ħ is required — with *h* the length would be 4.05 × 10⁻³⁵ m, which does not match the value quoted. Corrected and verified in the script.) The Planck scale is where quantum gravity effects are *expected* to become important; **it is not established that spacetime is discrete at that scale**.
 
-**ESTABLISHED — the constraint.** A literal "sampling rate" or lattice at the Planck scale generically breaks Lorentz invariance and makes the speed of light depend on photon energy. The standard parametrisation is
+**ESTABLISHED (phenomenological constraint).** Some microscopic models predict energy-dependent photon motion. One commonly tested leading correction, in its small-energy-ratio regime, is
 
 $$
 v(E) \;\approx\; c\left[\,1 - \xi_n\,\frac{n+1}{2}\left(\frac{E}{E_{\mathrm{QG},n}}\right)^{n}\right],
@@ -257,35 +264,35 @@ v(E) \;\approx\; c\left[\,1 - \xi_n\,\frac{n+1}{2}\left(\frac{E}{E_{\mathrm{QG},
 E_{\mathrm{Pl}} = \sqrt{\frac{\hbar c^{5}}{G}} \approx 1.22\times10^{19}\ \mathrm{GeV}
 $$
 
-with ξ_n = ±1 and *n* = 1 (linear) or 2 (quadratic). Fermi-LAT timing of GRB 090510 first gave E_QG,1 > 1.2 E_Pl [Abdo et al. 2009]; the refined analysis gives **E_QG,1 > 7.6 E_Pl** at 95 % CL for the subluminal case (ξ₁ = +1), and **E_QG,2 > 1.3 × 10¹¹ GeV** for the quadratic case [Vasileiou et al. 2013]. In words: any linear-order Planck-scale "refresh rate" effect is already excluded by nearly an order of magnitude; quadratic-order effects are constrained only to about 10⁻⁸ of the Planck energy.
+Here ξ_n is ±1 and *n* is 1 or 2. For subluminal photons, neglecting source-intrinsic dispersion, Vasileiou et al. [2013] quote 95% lower bounds of 7.6 Planck energies for the linear scale and 1.3 × 10¹¹ GeV for the quadratic scale from GRB 090510 [also Abdo et al. 2009]. LHAASO later reported stronger photon bounds under its GRB 221009A analysis [LHAASO Collaboration 2024]. A lower bound on a scale still allows a small nonzero linear term. Neither result fixes a charged particle's dispersion or an angular anisotropy.
 
-**OUR HYPOTHESIS (revised).** v2.1 called ℓ_P and *t_P* the "refresh rate of the D12 → D4 projection." v3.0 retains only the weaker claim: *if* the projection has a finite resolution, it must be Lorentz-invariant to at least the GRB 090510 bound — i.e. it cannot be a naive lattice. Models of this type that survive (for example, Lorentz-invariant discreteness such as causal sets) are what the hypothesis would have to resemble. No specific model is proposed here.
+**OUR HYPOTHESIS.** A finite projection resolution, if proposed, would need its own propagation law. The benchmark in §3.5 adds no photon dispersion relation or sampling clock.
 
 ### 5.3 The speed of light
 
-**ESTABLISHED.** *c* = ℓ_P / *t_P* is an **identity** (both Planck quantities contain *c* by construction; verified in the script). It carries no information about *why* *c* has its value. In general relativity *c* is the invariant speed of the spacetime metric; the constancy of *c* is tested to the GRB bound above and by laboratory Michelson–Morley-type experiments.
+**ESTABLISHED.** *c* = ℓ_P / *t_P* follows from the definitions of the Planck units. In relativity the metric's null cone sets the local causal speed.
 
-**OUR HYPOTHESIS (revised).** v2.1 said *c* is the "bandwidth limit of the rendering engine." v3.0 keeps this only as an interpretive phrase: in a projection picture, the invariant speed is the maximum rate at which correlations propagate across D1–4. This is a restatement of relativistic causality, not an explanation of it, and it is subject to the same Lorentz-invariance constraints as 5.2.
+**OUR HYPOTHESIS.** A “rendering bandwidth” is a possible interpretation. To become quantitative it needs a law for the propagation of a controllable signal. Bell correlations by themselves supply no signal velocity.
 
 ---
 
 ## Part VI: Consciousness and the Observer-Lock
 
-**SPECULATIVE.** This entire Part is speculative. Nothing here is established, and the strongest evidence currently available points against the simplest version of the idea. It is retained because it is part of the original hypothesis and because the counter-evidence is stated.
+**SPECULATIVE.** D10 is part of my original interpretation. The neurological and quantum observations below constrain possible proposals for its operation.
 
 ### 6.1 The hypothesis
 
-Consciousness is not generated by matter; it is the **D10 interface layer**. When the Substratum projects into D1–4, something must determine *which* projection becomes real; the hypothesis is that conscious observation is that anchor. On this view the brain is not the generator of consciousness but an **antenna** or **transducer** — the D1–4 structure that couples to D10.
+I propose that conscious experience may involve an interface between the brain and D10. In this picture the brain acts as a transducer and conscious observation might help select an outcome. The benchmark has no variable identifying an observer.
 
 ### 6.2 What the evidence says
 
 **ESTABLISHED.**
 
-- **Focal brain damage produces focal, predictable losses of conscious content** — memory, language, face recognition, personality, and self-awareness can each be selectively destroyed by lesions in specific locations. This is the foundation of clinical neurology.
-- **General anaesthetics reversibly abolish consciousness** by acting on specific molecular targets and disrupting cortical integration [Alkire, Hudetz & Tononi 2008]. Consciousness returns when the drug clears.
-- **Decoherence does not require a conscious observer** [Zurek 2003]; interference is lost through coupling to *any* environment, conscious or not. There is no experiment in which the presence of a conscious observer, with all physical couplings held equal, changed a quantum outcome.
+- Brain lesions can produce selective deficits in memory, language, recognition and other functions, constraining the neural systems required for them.
+- Anaesthetics can change responsiveness, memory, integration and experience. Behavioural unresponsiveness alone does not establish absence of consciousness; disconnected experience is possible [Alkire, Hudetz & Tononi 2008; Sanders et al. 2012].
+- Environmental interactions can suppress interference in the absence of a conscious observer [Zurek 2003]. The framework presents no controlled observation requiring D10.
 
-A pure receiver model predicts that damaging the antenna degrades reception but does not explain why *particular* damage removes *particular* contents while leaving others intact, nor why a chemical that alters cortical integration switches experience off entirely. The brain-damage and anaesthesia evidence is the single strongest argument against this Part.
+A selective receiver could lose a particular channel when damaged. Without a separate output predicted by the D10 hypothesis, neural impairment cannot identify an external channel.
 
 ### 6.3 The transducer reconciliation (still speculative)
 
@@ -293,12 +300,12 @@ A weaker version of the hypothesis — the brain as an *active transducer* that 
 
 ### 6.4 Implications for identity (speculative)
 
-If consciousness interfaces with D10, then the following *would* follow. None of these is a prediction; none has a test:
+A D10 interface would leave several philosophical questions open.
 
-- **Death** = decoupling from D1–4; whether any D10 state persists is unknown and this framework gives no way to find out.
-- **Memory** = the framework would allow memory to be partly encoded outside neurons. The established evidence is that memory is stored in synaptic and cellular changes in the brain and is lost with the relevant tissue; nothing here contradicts that.
-- **Free will** = would be real if D10 has unconstrained degrees of freedom. Undefined until "unconstrained degree of freedom" is given meaning.
-- **Interconnection** = all consciousness would share D10. A philosophical position, not a physical claim.
+- **Death.** Persistence would require a state that survives biological death and a criterion linking it to the former subject.
+- **Memory.** An external memory proposal needs an independent recovery mechanism and an observation that distinguishes it from neural storage.
+- **Free will.** An unconstrained or random variable alone provides no account of agency.
+- **Interconnection.** Independent fields can occupy the same space without communicating. Shared experience would need a coupling and a definition of what is shared.
 
 ---
 
@@ -312,11 +319,11 @@ If consciousness interfaces with D10, then the following *would* follow. None of
 
 | Method | Status |
 |--------|--------|
-| Quantum experiments | **ESTABLISHED** as experiments; **OUR HYPOTHESIS** that they are evidence of D5–7 (they are equally well described without D5–7) |
-| Entanglement studies | **ESTABLISHED** as experiments; **OUR HYPOTHESIS** that they are evidence of D8–9 (same caveat) |
+| Quantum experiments | **ESTABLISHED** constraints on state preparation and measurement. No role-specific D5–7 signature has been derived. |
+| Entanglement studies | **ESTABLISHED** constraints on joint probabilities. No D8–9 signature has been derived. |
 | Meditation / altered states | **SPECULATIVE**; anecdotal and not evidence of any dimension |
 | Mathematics | **SPECULATIVE** as "the language of the Substratum" |
-| Black-hole physics | **ESTABLISHED** that horizons encode information (Part VIII, Prediction 4); **SPECULATIVE** that D11–12 is involved |
+| Black-hole physics | **ESTABLISHED** thermodynamic results under semiclassical assumptions. An empirical connection to D11–12 remains **SPECULATIVE**. |
 
 ### 7.2 The mathematical bridge
 
@@ -324,54 +331,43 @@ If consciousness interfaces with D10, then the following *would* follow. None of
 
 ---
 
-## Part VIII: Testable Predictions
+## Part VIII: Proposed observational tests
 
-A hypothesis earns credibility by risking falsification. Each v2.1 prediction has been re-examined against the data that exist in 2026. Several were already contradicted or were not actually predictions. What remains is stated so that it *could* fail.
+The six entries below retain their historical numbering so readers can track earlier claims. The explicit v3.1 benchmark has a conditional scalar mass spectrum (§3.5). It derives none of these six effects. A null result can exclude a specified effect at a stated sensitivity.
 
-### Prediction 1: Anisotropy signature in ultra-high-energy cosmic rays (revised)
+### Prediction 1: Cosmic-ray anisotropy
 
-**ESTABLISHED.** The Pierre Auger Collaboration **has already reported** a large-scale anisotropy: a dipole of amplitude 6.5 % (+1.3/−0.9) above 8 × 10¹⁸ eV, significance > 5.2σ, pointing to right ascension ≈ 100°, declination ≈ −24° — well away from the Galactic centre — and consistent with an *extragalactic* source distribution [Pierre Auger Collaboration 2017]; later analyses with more exposure reach 6.8σ [Bianciotto 2025, for the Auger Collaboration]. So "cosmic rays should show anisotropy" is no longer a prediction — it is an observation, and it is explained by the large-scale distribution of nearby galaxies plus deflection in magnetic fields.
+**ESTABLISHED.** Auger measured a dipole of about 6.5% above 8 × 10¹⁸ eV in 2017. Its direction is consistent with an extragalactic origin. Later data give a 6.8σ detection of a dipolar anisotropy in right ascension [Pierre Auger Collaboration 2017; Bianciotto 2025]. Source populations and magnetic deflections affect the interpretation.
 
-**OUR HYPOTHESIS — what would be distinctive.** A Substratum lattice would have to produce something astrophysics does not:
-- (a) power in **high multipoles with a discrete rotational symmetry** (e.g. the cubic-harmonic pattern of a hypercubic projection: ℓ = 4, 6, 8 with fixed relative phases — the signature first worked out for a hypercubic lattice simulation by Beane, Davoudi & Savage [2014], who also noted it would be tied to the GZK cutoff energy), aligned to a frame that is **not** the Galactic plane, the supergalactic plane, or the CMB dipole;
-- (b) an **energy dependence** following the (E/E_QG)^n scaling of §5.2, i.e. growing as a power of energy rather than tracking source distance;
-- (c) consistency with the Fermi bound: the effect must vanish at linear order (n = 1) and appear only at quadratic order or higher.
+**Status.** A cubic lattice in observable spacetime can motivate a rotational-symmetry test in specific models [Beane, Davoudi & Savage 2014]. Eight compact *internal* directions in §3.5 leave observable space continuous and imply no such sky pattern. Cubic symmetry permits multiple harmonics without specifying their amplitudes. A test needs a derived angular template, energy and composition dependence, amplitude range, exposure model and a rule for fitting its orientation. Fermi photon timing supplies none of these inputs.
 
-**Status.** Not detected. If Auger/TA multipole analyses continue to find only the dipole plus astrophysically-explained structure up to ℓ ≈ 10, this prediction is falsified at the sensitivity of those analyses.
+### Prediction 2: Entanglement saturation
 
-### Prediction 2: Entanglement saturation (threshold corrected)
+**ESTABLISHED.** An ensemble's atom count, a collective-mode witness and a bound on multipartite entanglement depth measure different things. Julsgaard et al. [2001] entangled collective degrees of freedom in two caesium samples of about 10¹² atoms each. Experiments on mechanical oscillators likewise probed collective modes [Kotler et al. 2021; Mercier de Lépinay et al. 2021]. Fröwis et al. [2017] reported a witness-based depth of approximately **16 million genuinely entangled atoms** in a heralded solid-state memory, with the inference depending on treatment of losses. Separately, Cao et al. [2023] reported a 51-qubit cluster state, and Javadi-Abhari et al. [2025] reported a 120-qubit GHZ preparation with post-selection and fidelity 0.56(3).
 
-**ESTABLISHED.** v2.1 predicted "degradation at > 10⁶ particles." That threshold was already exceeded two decades ago: two caesium ensembles of ≈ 10¹² atoms each were entangled in 2001 [Julsgaard, Kozhekin & Polzik 2001], and in 2021 two 70-picogram aluminium drumheads (≈ 1.6 × 10¹² atoms each, computed in the script) were deterministically entangled [Kotler et al. 2021; Mercier de Lépinay et al. 2021]. These are *collective-mode* (effectively two-mode) entanglement. Genuine multipartite entanglement has been verified across 51 superconducting qubits without post-selection [Cao et al. 2023], and a 120-qubit GHZ state with fidelity 0.56(3) — above the 1/2 witness threshold for genuine multipartite entanglement, with 28 % post-selection — has been reported [Javadi-Abhari et al. 2025].
+**Status.** A universal cutoff in genuine entanglement depth must confront the atomic witness. A GHZ-specific limit has a different scope. I withdraw the old million-particle scale as a general ceiling. A finite ceiling with no numerical upper bound survives any finite collection of successful preparations. A useful replacement would give a state class, a quantitative ceiling or error law and an independently calibrated noise model. D8–9 currently supplies none.
 
-**OUR HYPOTHESIS — restated.** If D8–9 has finite relational capacity, the capacity must exceed 10¹² atoms in collective modes and ≳ 10² parties in genuine multipartite entanglement. The restated claim is: *there exists a finite number N\* such that genuine N-partite entanglement cannot be prepared or verified for N > N\*, with the failure not attributable to known decoherence channels.*
+### Prediction 3: Observer-density effects
 
-**Status: not yet falsifiable.** Stated this way, every successful experiment only raises the lower bound on N\* (a result at N is always compatible with N\* = N + 1), so no finite experiment can refute it. To become a genuine prediction it needs one of: (i) a predicted upper bound on N\*; (ii) a capacity-scaling law, e.g. an excess infidelity that grows with N beyond what independently measured noise models predict; or (iii) a predicted dependence of N\* on some controllable parameter. Until one is supplied, this is listed as Open Problem M7, not as a falsifiable prediction.
+**ESTABLISHED (experimental record).** The Global Consciousness Project examined hardware random-number generators around world events. Critics identified flexibility in exploratory windows and statistics, and the project's own analysis does not identify a D10 field [Scargle 2002; Bancel 2017].
 
-### Prediction 3: Observer-density effects (requirements added)
+**Status.** An observer-density experiment needs an independently measured observer variable, matched or randomized controls, a prespecified statistic and time windows, an effect-size floor and a power analysis accounting for temporal and inter-site dependence. Without a quantitative link between that variable and the apparatus, the records cannot determine a D10 coupling.
 
-**ESTABLISHED (the record); interpretation contested.** This idea has been explored for over two decades by the Global Consciousness Project, which runs a network of hardware random-number generators and looks for deviations around world events. Its most-publicised result (September 11, 2001) has been criticised for post hoc choices of window and statistic in the exploratory analyses [Scargle 2002]; and in 2017 the project's own lead analyst concluded that, although the registered-event record shows a cumulative deviation, no global-consciousness model fits it and the signature is better explained by an experimenter (data-selection) effect [Bancel 2017] — an explanation that is itself non-standard. On conventional physics the record is treated as unexplained or artefactual; either way it is evidence against an easy-to-detect field effect.
+### Prediction 4: Black-hole information
 
-**OUR HYPOTHESIS — minimum requirements for a test.** Prediction 3 is not testable until:
-1. an **operational observer criterion** is specified, measurable independently of the randomness deviation being sought (humans? how many? attending or not?);
-2. the experiment is **pre-registered** — event list, time windows, statistic, and stopping rule fixed before data are taken;
-3. the effect size is stated in advance with a power analysis.
-Until then it is a research direction, not a prediction, and the GCP record counts as evidence *against* an easy-to-detect effect.
+**ESTABLISHED (semiclassical calculations).** Black-hole entropy in Einstein gravity is *S* = k_B c³ A/(4Għ). An uncharged, nonrotating black hole has Hawking temperature *T_H* = ħc³/(8πGMk_B), about 6.2 × 10⁻⁸ K for a solar mass [Bekenstein 1973; Hawking 1975]. Hawking's early calculation raised the information-loss problem [Hawking 1976]. For complete unitary evaporation from a pure initial state, the final radiation is pure under the assumption that radiation is the full final system. Page-curve estimates and island calculations specify further assumptions about the dynamics or model [Page 1993; Penington 2020; Almheiri et al. 2019]. They do not constitute direct measurements of information in astrophysical Hawking radiation.
 
-### Prediction 4: Black-hole information (what would be distinctive)
+**Status.** Specify an initial state, accessible radiation subsystem and observable. Turnover of fine-grained entropy and recoverability of an encoded message are distinct quantities. A model could then predict the size and timing of a deviation from a particular baseline. No D11–12 mechanism or deviation follows from §3.5. An analogue system would require a correspondence for the specific observable.
 
-**ESTABLISHED.** Black holes carry entropy *S* = k_B c³ A / (4Għ) [Bekenstein 1973; Hawking 1975] and radiate at temperature *T_H* = ħc³/(8πGMk_B) (≈ 6 × 10⁻⁸ K for a solar mass — both verified in the script). Hawking's original calculation gave thermal radiation and an apparent loss of information [Hawking 1976]. **The modern expectation is that information is preserved**: Page [1993] showed that unitarity requires the radiation entropy to follow the "Page curve," and in 2019 the "island" formula reproduced that curve from semiclassical gravity [Penington 2020; Almheiri, Engelhardt, Marolf & Maxfield 2019]. So "Hawking radiation carries information" is now the mainstream expectation, not a Substratum prediction.
+### Prediction 5: Unprovability
 
-**OUR HYPOTHESIS — what would be distinctive.** The Substratum would have to predict a *departure* from the Page curve — e.g. information becoming available in the radiation **earlier** than the Page time (roughly half the evaporation time), or additional structure encoding D11–12 "boundary parameters" beyond the black hole's mass, charge and spin. No such mechanism is specified. Note also that Hawking radiation from astrophysical black holes is unobservable (≈ 10⁻⁸ K against a 2.7 K sky); any test would be in analogue systems or in theory.
+**Withdrawn.** Independence of a mathematical statement from an axiom system supplies no physical measurement of D12. See Part IX.
 
-### Prediction 5 (v2.1) — moved to Part IX
+### Prediction 6: Conscious observation and decoherence
 
-"Unprovable structures describing D12" is not falsifiable (one cannot demonstrate that a structure is unprovable *because* of D12 rather than for any other reason). It has been moved to the philosophical section.
+**ESTABLISHED.** Environmental interactions suppress interference in appropriate observables. Frequent measurements can inhibit transitions, as in the quantum Zeno experiment of Itano et al. [1990]. Neither mechanism requires awareness.
 
-### Prediction 6: Decoherence asymmetry (reframed)
-
-**ESTABLISHED.** Decoherence rates depend on the strength and frequency of coupling to the environment and to measuring devices; frequently measured systems evolve differently from isolated ones (the quantum Zeno effect, observed since 1990 [Itano et al. 1990]). So "frequently measured vs. isolated systems decohere differently" is standard physics and not a prediction of this framework.
-
-**OUR HYPOTHESIS — the only version that is distinctive.** The D10 coupling would be distinctive only if decoherence or outcome statistics depended on whether a *conscious* observer, rather than a passive recording device, received the result, **with every physical coupling held identical**. This is a hard experiment to design (the "observer" must not add any physical channel), it inherits the observer-criterion problem of Prediction 3, and the expected result on standard physics is a null. The prediction is: a pre-registered experiment of this design finds a non-zero difference. The framework is falsified in this respect if such experiments return nulls at increasing sensitivity.
+**Status.** An observer hypothesis needs an operational criterion, an apparatus observable (such as visibility or outcome frequency), a timing rule and a minimum effect. For example, randomly assign later access to an already sealed measurement record and blind the analysis. In ordinary quantum theory, a trace-preserving operation local to that record leaves the unconditional marginal of a separate system unchanged. Selecting subsets of records can alter conditional statistics in ordinary quantum theory. A claimed change in an earlier locally readable marginal would require a causal account. A finite null result constrains a specified coupling interval. It cannot exclude every arbitrarily weak effect.
 
 ---
 
@@ -379,7 +375,7 @@ Until then it is a research direction, not a prediction, and the GCP record coun
 
 **SPECULATIVE.** The following were listed as predictions in earlier versions but cannot be tested. They are retained as philosophy.
 
-- **Mathematical limits (former Prediction 5).** There may exist true mathematical statements that are unprovable from inside the projection because they concern D12. Gödel's incompleteness theorems [Gödel 1931] already guarantee unprovable truths in any sufficiently strong consistent system; there is no way to tell a "D12-unprovable" statement from an ordinary Gödel sentence.
+- **Mathematical limits (former Prediction 5).** Gödel-type incompleteness concerns consistent, effectively axiomatized theories sufficiently strong to express arithmetic [Gödel 1931]. It gives no test connecting an independent sentence to a hidden dimension.
 - **Mathematical Platonism** (§7.2).
 - **Simulator ontology** (Part II).
 - **Identity, death, interconnection** (§6.4).
@@ -388,13 +384,13 @@ Until then it is a research direction, not a prediction, and the GCP record coun
 
 ## Part X: Implications
 
-**SPECULATIVE.** If the hypothesis were correct, the following shifts would follow. They are offered as perspective, not programme.
+**SPECULATIVE.** The following are possible research interests and philosophical commitments.
 
 ### 10.1 Scientific priorities
 
 | Current focus | Proposed complement |
 |---------------|----------------|
-| Higher-energy colliders | Precision tests of Lorentz invariance and short-range gravity (which already constrain this framework) |
+| Higher-energy colliders | Precision tests of propagation and short-range gravity constrain particular models once their couplings are specified. |
 | Dark-matter direct detection | Entanglement-scaling experiments and multipartite witnesses |
 | — | Pre-registered observer-effect experiments with explicit null hypotheses |
 
@@ -406,7 +402,7 @@ Until then it is a research direction, not a prediction, and the GCP record coun
 
 ### 10.3 Ethical implications
 
-If all consciousness shares D10, harming another being is harming a different projection of the same substrate. The ethical conclusion — reduce suffering, expand access to knowledge — does not depend on the physics being right.
+I value reducing suffering and expanding access to knowledge. Shared geometry alone implies neither shared identity nor an ethical obligation. These commitments stand independently of how the compactification question turns out.
 
 ---
 
@@ -418,42 +414,37 @@ Transparency about what is *not* established is part of the project. Contributio
 
 | # | Problem | What a solution looks like |
 |---|---------|----------------------------|
-| M1 | Specify the metric *g_Σ* and field content on Σ₈ so that §3.4 becomes computable | A concrete compactification; a computed *T*^(Σ) and Λ_eff |
-| M2 | Stabilise Vol(Σ₈) | A potential whose minimum fixes the hidden volume (moduli stabilisation) |
+| M1 | Extend the explicit eight-torus and scalar benchmark (§3.5) | Compute an observable coupling to ordinary matter and test it against a competing model. |
+| M2 | Stabilise the volume and shape | Give a stationary solution and fluctuation spectrum for the moduli, including kinetic signs and masses. |
 | M3 | Show that 12 is minimal/sufficient | A derivation, or a demonstration that fewer dimensions cannot host the D5–D10 roles |
 | M4 | Assign D5–7, D8–9, D10 to actual mathematical structures | e.g. is D5–7 a representation of Hilbert space? Is D8–9 a Bohmian-type configuration space? |
-| M5 | Reconcile a finite "projection resolution" with Lorentz invariance | A Lorentz-invariant discreteness model consistent with E_QG,1 > 7.6 E_Pl and E_QG,2 > 1.3 × 10¹¹ GeV |
-| M6 | Non-local, contextual, no-signalling D8–9 model | A model that reproduces |S| ≤ 2√2 and makes at least one distinct prediction |
+| M5 | Reconcile any proposed finite projection resolution with relativity | Derive a propagation law and compare the relevant particle species and regime to data. |
+| M6 | Give joint probabilities from D8–9 | State locality and setting-independence assumptions, compute the marginals and correlations, and reproduce the observed distributions. |
 | M7 | Make Prediction 2 falsifiable | A predicted upper bound on N\*, or a capacity-scaling law (excess infidelity vs N beyond measured noise models) |
 
 ### 11.2 Physical open problems
 
 - **Dark sector.** The framework should say what *T*^(Σ) contributes to the dark-energy density (≈ 6 × 10⁻¹⁰ J m⁻³) and whether anything in Σ₈ behaves as cold dark matter. It does not yet.
-- **Short-range gravity.** Any hidden volume large enough to matter alters Newton's law below ~0.1 mm; the framework needs to say whether Vol(Σ₈) is Planckian (undetectable) or larger (constrained).
+- **Short-range gravity.** Derive ranges and matter couplings for a specified internal metric. Tori of equal volume can have different longest radii and mass gaps. These details determine which experiments can constrain the model.
 - **Observer criterion.** Needed for Predictions 3 and 6 and for the measurement claims in Part VI.
 - **Brain-damage and anaesthesia evidence.** The transducer model (§6.3) needs a specified role for D10 that the brain cannot play alone.
 - **Black-hole departure from the Page curve.** Prediction 4 needs a mechanism.
 
-### 11.3 What this framework is not
+### 11.3 Empirical scope
 
-- Not a replacement for general relativity or quantum mechanics — it must reproduce both exactly.
-- Not Bostrom's simulation argument — the "simulators" here are not computational agents.
-- Not currently supported by any experiment; several earlier claims were already in conflict with data and have been withdrawn in this version.
+The benchmark is a classical field theory with continuous four-dimensional spacetime. A future quantum model must recover tested GR and QM predictions in their measured regimes and specify any proposed departure and its magnitude. Experimental support for ordinary compactification mathematics or a quantum benchmark alone does not identify a Substratum role. In the philosophical account the proposed simulators select constraints; this differs from Bostrom's discussion of computational agents.
 
 ### 11.4 Invitation
 
-The highest-leverage contributions, in order:
-
-1. Any concrete model for M1/M2 — even a toy model with Σ₈ = T⁸ and a single scalar field.
-2. A Lorentz-invariant "sampling" model (M5).
-3. A pre-registered protocol for Prediction 6 with the observer-criterion problem addressed head-on.
-4. A multipole-analysis proposal for Prediction 1 that a cosmic-ray physicist would accept as decisive.
+1. Introduce one physically defined role-dependent field or interaction; state a symmetry or operational criterion that singles out the direction, then calculate an observable with the coupling on and off. Relabelling a radius or coefficient is insufficient.
+2. Find a stable internal solution and compare its spectrum and coupling to ordinary matter with the fixed-radius baseline.
+3. For a proposed observational test, derive a minimum signature and experimental controls that allow a null result to exclude a definite parameter range.
 
 ---
 
 ## Conclusion
 
-We are not a simulation in the crude sense of a program running on a computer. The hypothesis of this document is that we are a **dimensional projection of a higher-order mathematical structure**. Version 3.0 has removed every equation that could not be checked, replaced the projection mechanism with the one real route physics knows (dimensional reduction), rewritten each quantum reinterpretation so that it must agree exactly with the established result, and re-examined each prediction against the data of 2026. Several did not survive as stated. What survives is smaller, but it can fail — and that is what makes it worth working on.
+I still propose that observable reality could be a dimensional projection. For the first time the project has a bulk model that can be solved and checked in every coordinate direction. In this model changing the dimension count changes the spectrum. Changing the names assigned to the dimensions changes nothing. A distinctive Substratum prediction now requires a physical rule connecting one of those names to a measurable difference.
 
 The door to D12, if there is one, is still in the equations. They now have to be the right equations.
 
@@ -461,7 +452,7 @@ The door to D12, if there is one, is still in the equations. They now have to be
 
 ## References
 
-All references below were checked against the publisher's or arXiv's record during the v3.0 revision. Where a journal volume could not be confirmed, only the arXiv identifier is given.
+The references below give the theoretical background and experimental records used in the text. Their applicability depends on the assumptions described in the corresponding sections.
 
 **Extra dimensions, string theory, two-time physics**
 
@@ -504,6 +495,7 @@ All references below were checked against the publisher's or arXiv's record duri
 - Mercier de Lépinay, L., Ockeloen-Korppi, C. F., Woolley, M. J. & Sillanpää, M. A. (2021). "Quantum mechanics–free subsystem with mechanical oscillators." *Science* 372, 625–629.
 - Cao, S. et al. (2023). "Generation of genuine entanglement up to 51 superconducting qubits." *Nature* 619, 738–742. DOI 10.1038/s41586-023-06195-1.
 - Javadi-Abhari, A. et al. (2025). "Big cats: entanglement in 120 qubits and beyond." arXiv:2510.09520.
+- Fröwis, F. et al. (2017). “Experimental certification of millions of genuinely entangled atoms in a solid.” *Nature Communications* 8, 907. [DOI 10.1038/s41467-017-00898-6](https://doi.org/10.1038/s41467-017-00898-6).
 
 **Cosmic rays and Lorentz invariance**
 
@@ -511,6 +503,7 @@ All references below were checked against the publisher's or arXiv's record duri
 - Bianciotto, M., for the Pierre Auger Collaboration (2025). "Large-scale anisotropies of ultra-high-energy cosmic rays measured at the Pierre Auger Observatory." *EPJ Web of Conferences* 319, 07001. arXiv:2507.19243.
 - Abdo, A. A. et al. (Fermi LAT/GBM) (2009). "A limit on the variation of the speed of light arising from quantum gravity effects." *Nature* 462, 331–334.
 - Vasileiou, V. et al. (2013). "Constraints on Lorentz invariance violation from Fermi-Large Area Telescope observations of gamma-ray bursts." *Physical Review D* 87, 122001. arXiv:1305.3463.
+- LHAASO Collaboration (2024). “Stringent Tests of Lorentz Invariance Violation from LHAASO Observations of GRB 221009A.” [arXiv:2402.06009](https://arxiv.org/abs/2402.06009).
 
 **Black-hole thermodynamics and information**
 
@@ -524,6 +517,7 @@ All references below were checked against the publisher's or arXiv's record duri
 **Consciousness, observer effects**
 
 - Alkire, M. T., Hudetz, A. G. & Tononi, G. (2008). "Consciousness and anesthesia." *Science* 322, 876–880.
+- Sanders, R. D., Tononi, G., Laureys, S. & Sleigh, J. W. (2012). “Unresponsiveness ≠ unconsciousness.” *Anesthesiology* 116, 946–959. [PubMed](https://pubmed.ncbi.nlm.nih.gov/22314293/).
 - Scargle, J. D. (2002). "Was there evidence of global consciousness on September 11, 2001?" *Journal of Scientific Exploration* 16, 571–577.
 - Bancel, P. A. (2017). "Searching for global consciousness: a 17-year exploration." *Explore* 13, 94–101. DOI 10.1016/j.explore.2016.12.003.
 - Global Consciousness Project: https://noosphere.princeton.edu/
@@ -543,6 +537,12 @@ All references below were checked against the publisher's or arXiv's record duri
 
 ## Changelog
 
+### v3.1 — Eight-torus benchmark (November 2026)
+
+- Added a bulk action with two exact backgrounds, a failed de Sitter control and a scalar mass spectrum. The [model](TORUS_MODEL.md) and [checks](tools/torus_checks.py) state the boundary conditions and limits of those results.
+- Distinguished dimension-sensitive shell counts from the invariance of the proposed roles under relabelling. Identified the unfixed moduli and the missing matter/observer couplings.
+- Corrected the effective curvature term and qualified the scope of the original checker. Updated Parts IV–IX and the open problems after the v3.0 stress test, including entanglement-depth experiments and the scope of photon dispersion bounds.
+
 ### v3.0 — Rigor Update (October 2026)
 
 - **Claim tags** (ESTABLISHED / OUR HYPOTHESIS / SPECULATIVE) added to every section.
@@ -554,9 +554,9 @@ All references below were checked against the publisher's or arXiv's record duri
 - **Why 12** (§1.2): anchored to Kaluza–Klein, 11D supergravity/M-theory, F-theory (Vafa 1996) and two-time physics (Bars 2001), without claiming equivalence.
 - **Predictions** rewritten: P1 now requires a signature distinct from the Auger 2017 dipole; P2 threshold corrected from 10⁶ to "beyond 10¹² atoms in collective modes / ≳ 10² genuine parties"; P3 now cites the GCP and its critiques and requires pre-registration; P4 now states what would be distinctive relative to the Page curve / island formula; P5 moved to philosophy; P6 reframed against the quantum Zeno effect and decoherence theory.
 - **Consciousness** (Part VI): entire Part tagged SPECULATIVE; brain-damage, anaesthesia and decoherence evidence stated.
-- **References** section added with verified citations only. **Open Problems** table added.
-- Credit line changed to "Juan Hinojosa, developed with assistance from Claude, an AI model by Anthropic."
-- Added `tools/equation_checks.py` (sympy/numpy) verifying index balance, units and numerical values of every displayed equation.
+- Added a references section and an open-problems table.
+- Credited Claude's assistance with the original framework.
+- Added `tools/equation_checks.py` for selected index, unit, limit and numerical checks.
 
 ### v2.1 — Critique-Informed Revision (March 2026)
 Integrated critique of predictions and consciousness claims; added experimental-tensions section.
@@ -569,4 +569,4 @@ Original formulation.
 
 ---
 
-*Juan Hinojosa, developed with assistance from Claude, an AI model by Anthropic. AI assistance does not imply endorsement by Anthropic. Licensed CC BY 4.0.*
+*Juan Hinojosa. Licensed CC BY 4.0.*

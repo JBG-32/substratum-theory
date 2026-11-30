@@ -15,9 +15,9 @@ Thank you for your interest in contributing to this theoretical framework. This 
 
 ### 1. Mathematical Formalization
 
-The projection mechanism (THEORY.md §3.3–3.4) is now stated in standard Kaluza–Klein language. What is needed:
+The projection mechanism (THEORY.md §3.3–3.4) is now stated in standard Kaluza–Klein language. The [v3.1 eight-torus baseline](TORUS_MODEL.md) supplies an explicit metric, a scalar action and two exact solutions. Further contributions can address the following questions.
 
-- A concrete metric and field content on the hidden manifold Σ₈ (open problem M1) — even a toy model with Σ₈ = T⁸ and one scalar field
+- A detector coupling or alternative metric and field content on Σ₈ that yields a distinguishable observable (M1)
 - A mechanism stabilising Vol(Σ₈) (M2)
 - A derivation that 12 dimensions are minimal and sufficient (M3)
 - A mapping of D5–7, D8–9 and D10 onto actual mathematical structures (M4)
@@ -96,7 +96,7 @@ Identify problems:
 - Acknowledge uncertainty appropriately
 - Distinguish speculation from derivation
 
-### Mathematics — the v3.0 rule
+### Mathematics
 
 **No equation is displayed unless it is either (a) a standard, published result with a real citation, or (b) a proposed equation in which every symbol is defined, the index structure balances, units are consistent, and the equation reduces to known physics in a stated limit.** Anything else goes in words, tagged OUR HYPOTHESIS or SPECULATIVE.
 
@@ -104,11 +104,11 @@ Identify problems:
 - Define all variables, with units
 - State assumptions explicitly
 - Give the limit in which your equation reduces to established physics
-- Add a check to `tools/equation_checks.py` for any new displayed equation and make sure the script still passes
+- Extend the relevant checker for new calculable claims. Run both `tools/equation_checks.py` and `tools/torus_checks.py` and include a control that would fail for an incorrect assumption.
 
 ### Claim tags
 
-Every substantive claim must carry one of **ESTABLISHED** (cited), **OUR HYPOTHESIS**, or **SPECULATIVE**. PRs that present speculation as established will be asked to retag.
+Use **ESTABLISHED** for cited results, **MODEL RESULT** for a calculation conditional on stated assumptions, **OUR HYPOTHESIS** for a proposed physical identification, and **SPECULATIVE** for interpretive ideas without an operational test.
 
 ### Citations
 
